@@ -1,0 +1,52 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book List</title>
+</head>
+<body>
+    <header>
+        <div class="title">Book Management</div>
+        <a class="btn secondary" th:href="@{/}">Home</a>
+        <a class="btn" th:href="@{/book/form}">Add Book</a>
+    </header>
+
+    <form class="search" th:action="@{/book/list}" method="get">
+        <input type="text" name="keyword" th:value="${keyword}" placeholder="Search by title or author">
+        <button type="submit">Search</button>
+    </form>
+
+    <div th:if="${msg}">
+        <span th:text="${msg}">No data.</span>
+    </div>
+
+    <table th:unless="${msg}">
+        <thead>
+            <tr>
+                <th>STT</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Quantity</th>
+                <th>Cover</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="b, state : ${books}">
+                <td th:text="${state.count}"></td>
+                <td th:text="${b.title}"></td>
+                <td th:text="${b.author}"></td>
+                <td th:text="${b.quantity}"></td>
+                <td>
+                    <img class="cover" th:src="${b.coverImage}" alt="cover">
+                </td>
+                <td>
+                    <a th:href="@{'/book/edit/' + ${b.id}(keyword=${keyword})}">Edit</a>
+                    <a th:href="@{'/book/delete/' + ${b.id}(keyword=${keyword})}"
+                       onclick="return confirm('Are you sure to delete?')">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

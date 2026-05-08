@@ -1,0 +1,50 @@
+ <!DOCTYPE html>
+<html lang="en">
+<meta charset="UTF-8">
+<title>Add book</title>
+<body>
+    <h1 th:text="${bookForm.id == 0 ? 'Add Book' : 'Update Book'}">Add Book</h1>
+    <div class="card">
+        <form th:action="@{/book/save}" method="post" th:object="${bookForm}" enctype="multipart/form-data">
+            <input type="hidden" th:field="*{id}">
+            <input type="hidden" th:field="*{existingImage}">
+            <input type="hidden" name="keyword" th:value="${keyword}">
+
+            <div class="row">
+                <div>
+                    <label>Title</label>
+                    <input type="text" th:field="*{title}" placeholder="Enter book title">
+                    <div th:if="${#fields.hasErrors('title')}" th:errors="*{title}"  style="color: red"></div>
+                </div>
+                <div>
+                    <label>Author</label>
+                    <input type="text" th:field="*{author}" placeholder="Enter author name">
+                    <div th:if="${#fields.hasErrors('author')}" th:errors="*{author}"  style="color: red"></div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div>
+                    <label>Quantity</label>
+                    <input type="number" th:field="*{quantity}" placeholder="0">
+                    <div th:if="${#fields.hasErrors('quantity')}" th:errors="*{quantity}" style="color: red"></div>
+                </div>
+                <div>
+                    <label>Cover Image</label>
+                    <input type="file" th:field="*{coverImage}">
+                    <div th:if="${#fields.hasErrors('coverImage')}" th:errors="*{coverImage}"  style="color: red"></div>
+                    <div th:if="${bookForm.existingImage}">
+                        <img th:src="${bookForm.existingImage}" alt="cover">
+                        <span>Current cover</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="submit" th:text="${bookForm.id == 0 ? 'Create' : 'Update'}">Create</button>
+                <a class="btn secondary" th:href="@{/book/list(keyword=${keyword})}">Back to list</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
